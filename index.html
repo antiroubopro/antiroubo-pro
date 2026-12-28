@@ -3,55 +3,184 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ANTIROUBO PRO</title>
-<meta name="claude:search" content="Site de apresentação e download de uma aplicação Android antirroubo para telemóveis. Mostra as funcionalidades, os comandos por SMS, os preços em kwanzas, os passos de instalação do APK e os contactos por WhatsApp. Página de produto escura e verde-azulada com um telemóvel ilustrado a receber um alerta.">
+<title>ANTIROUBO PRO — Protecção antirroubo para Android</title>
 <meta name="description" content="ANTIROUBO PRO: app Android que fotografa quem tenta usar o seu telemóvel, envia a localização por SMS e email e avisa quando trocam o cartão SIM. 14 dias de teste grátis.">
 <meta property="og:title" content="ANTIROUBO PRO — protecção antirroubo para Android">
 <meta property="og:description" content="Fotografia do intruso, localização por SMS, aviso de troca de SIM e comandos à distância. 14 dias grátis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2314B8A6' d='M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5z'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230F766E' d='M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5z'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --brand:#0F766E; --brand2:#14B8A6; --brand-ink:#0B4F49;
+    --navy:#0B1220; --ink:#0F172A; --muted:#64748B;
+    --bg:#FFFFFF; --soft:#F6F9F8; --soft2:#ECF4F2; --line:#E4ECEA; --alert:#E11D48;
+    --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{line-height:1.15;letter-spacing:-.01em;margin:0 0 .4em}
+  h2{font-size:clamp(26px,3.4vw,34px)}
+  h3{font-size:19px}
+  p{margin:0 0 1em}
+  a{color:var(--brand)}
+  .muted{color:var(--muted)}
+  section{padding:72px 0}
+  .eyebrow{display:inline-block;font:700 13px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--soft2);padding:5px 12px;border-radius:999px;margin-bottom:14px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;padding:12px 20px;border-radius:12px;text-decoration:none;border:1.5px solid transparent;transition:.15s;cursor:pointer}
+  .btn.main{background:var(--brand);color:#fff}
+  .btn.main:hover{background:var(--brand-ink)}
+  .btn.ghost{border-color:var(--line);color:var(--ink);background:#fff}
+  .btn.ghost:hover{border-color:var(--brand);color:var(--brand)}
+  .btn.lg{padding:14px 26px;font-size:16px}
+
+  /* Nav */
+  nav.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav.top .wrap{display:flex;align-items:center;gap:18px;height:66px}
+  .logo{display:flex;align-items:center;gap:10px;font:700 18px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+  nav .links{display:flex;gap:22px}
+  nav .links a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
+  nav .links a:hover{color:var(--ink)}
+  @media(max-width:900px){nav .links{display:none}}
+
+  /* Hero */
+  .hero{background:linear-gradient(170deg,#0B1220 0%,#0E2A27 100%);color:#fff;padding:76px 0 84px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(20,184,166,.22),transparent 70%)}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:48px;align-items:center;position:relative;z-index:1}
+  .hero h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.02em}
+  .hero p.lead{font-size:18px;color:#C9DAD7;max-width:34em}
+  .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
+  .hero .facts{display:flex;flex-wrap:wrap;gap:10px 24px;color:#9FB4B1;font-size:14px}
+  .hero .facts b{color:#fff}
+  .phone{justify-self:center;width:min(290px,76vw);aspect-ratio:9/18.5;border-radius:38px;background:linear-gradient(160deg,#134e4a,#0b1220 62%);border:9px solid #1e293b;box-shadow:0 30px 70px #0009,0 0 0 2px #334155;position:relative;padding:44px 14px 14px;display:flex;flex-direction:column;gap:10px}
+  .phone:before{content:"";position:absolute;top:12px;left:50%;width:66px;height:17px;border-radius:12px;background:#0B1220;transform:translateX(-50%)}
+  .phone .clock{text-align:center;font:600 50px "Space Grotesk",sans-serif;line-height:1}
+  .phone .date{text-align:center;color:#C9DAD7;font-size:12.5px;margin-bottom:8px}
+  .note{background:#ffffffee;color:#0B1220;border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.35}
+  .note .h{display:flex;gap:6px;align-items:center;font-weight:700;font-size:11px;color:#475569;margin-bottom:3px}
+  .note .dot{width:15px;height:15px;border-radius:5px;background:var(--brand2);flex:none}
+  .note.red .dot{background:var(--alert)}
+  .note a{color:var(--brand)}
+  .phone .flash{position:absolute;inset:auto 14px 66px;background:#E11D48;color:#fff;border-radius:13px;padding:9px 12px;font-size:12px;font-weight:700;text-align:center}
+  .phone .lockbar{margin-top:auto;align-self:center;width:106px;height:5px;border-radius:3px;background:#fff8}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.phone{width:min(260px,70vw)}}
+
+  /* Trust strip */
+  .trust{background:#fff;border-bottom:1px solid var(--line)}
+  .trust .wrap{display:flex;flex-wrap:wrap;gap:14px 36px;justify-content:center;padding:20px 20px}
+  .trust div{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:14.5px;font-weight:500}
+  .trust svg{width:20px;height:20px;color:var(--brand)}
+
+  /* Features */
+  .soft{background:var(--soft)}
+  .fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+  .f{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+  .f .ico{width:46px;height:46px;border-radius:12px;background:var(--soft2);display:grid;place-items:center;margin-bottom:14px}
+  .f svg{width:24px;height:24px;color:var(--brand)}
+  .f h3{margin-bottom:6px}
+  .f p{color:var(--muted);margin:0;font-size:15px}
+  @media(max-width:900px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+
+  /* Steps */
+  .band{background:linear-gradient(160deg,#0E2A27,#0B1220);color:#fff}
+  .band .eyebrow{background:rgba(20,184,166,.18);color:#5eead4}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:22px;margin-top:28px}
+  .steps div{border-top:2px solid rgba(255,255,255,.18);padding-top:16px}
+  .steps b{display:block;font:700 34px "Space Grotesk",sans-serif;line-height:1;color:#5eead4;margin-bottom:10px}
+  .steps h3{color:#fff}
+  .steps p{color:#C9DAD7;margin:0;font-size:15px}
+
+  /* Owner area (highlight) */
+  .ownerbox{background:linear-gradient(160deg,var(--brand),#0b5f59);color:#fff;border-radius:24px;padding:40px;box-shadow:var(--shadow)}
+  .ownerbox h2{color:#fff}
+  .ownerbox p{color:#DCF3EF;max-width:46em}
+  .ownerbox .btn.main{background:#fff;color:var(--brand)}
+  .ownerbox .btn.main:hover{background:#eafaf7}
+  .ownerbox a:not(.btn){color:#fff}
+
+  /* SMS */
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+  .cmds{display:grid;gap:9px}
+  .cmd{display:grid;grid-template-columns:minmax(0,185px) minmax(0,1fr);gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;box-shadow:var(--shadow)}
+  .cmd code{font-family:ui-monospace,Menlo,monospace;font-weight:700;color:var(--brand)}
+  .cmd span{color:var(--muted);font-size:14.5px}
+  @media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:480px){.cmd{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+  /* Pricing */
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px;margin:30px 0}
+  .plan{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+  .plan.best{border:2px solid var(--brand);box-shadow:0 10px 30px rgba(15,118,110,.14)}
+  .plan .tag{align-self:flex-start;background:var(--brand);color:#fff;border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:700;margin-bottom:8px}
+  .plan .p{font:700 38px "Space Grotesk",sans-serif;line-height:1;margin:8px 0}
+  .plan .p small{font-size:16px;color:var(--muted);font-weight:600}
+  .plan ul{padding-left:20px;color:var(--muted);margin:8px 0 20px;font-size:15px}
+  .plan ul li{margin-bottom:5px}
+  .plan .btn{margin-top:auto}
+  table.svc{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+  table.svc th,table.svc td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  table.svc th{font-size:13.5px;color:var(--muted);background:var(--soft);font-weight:600;letter-spacing:.02em}
+  table.svc tr:last-child td{border-bottom:0}
+  table.svc td:last-child{font-weight:700;color:var(--brand);white-space:nowrap}
+  .scroll{overflow-x:auto}
+  @media(max-width:620px){table.svc td:last-child{white-space:normal}}
+
+  /* Download */
+  .dl{background:linear-gradient(160deg,#0E2A27,#0B1220);color:#fff;border-radius:22px;padding:30px}
+  .dl .btn{width:100%;margin:16px 0 10px}
+  .dl .btn.main{background:var(--brand2);color:#06241f}
+  .dl .btn.main:hover{background:#2dd4bf}
+  .dl small{color:#9FB4B1;display:block;font-size:13.5px}
+  ol.inst{padding-left:22px;margin:0}
+  ol.inst li{margin-bottom:12px}
+  .warn{border-left:4px solid var(--alert);background:var(--soft);padding:14px 16px;border-radius:0 12px 12px 0;margin-top:18px;font-size:15px}
+  #download .cols{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+
+  /* Lojas */
+  .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .nums div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+  .nums b{display:block;font:700 28px "Space Grotesk",sans-serif;color:var(--brand);line-height:1.1}
+  .nums span{color:var(--muted);font-size:14px}
+  @media(max-width:480px){.nums{grid-template-columns:minmax(0,1fr)}}
+
+  /* FAQ */
+  #limites .wrap{max-width:860px}
+  details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-bottom:10px;box-shadow:var(--shadow)}
+  summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";float:right;color:var(--brand);font-weight:700;font-size:20px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{margin:0 0 14px;color:var(--muted)}
+
+  /* Contact */
+  .contact{background:var(--soft2)}
+  .contact .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+
+  footer{background:var(--navy);color:#94A3B8;padding:36px 0;font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+  footer a{color:#CFE3E0}
+</style>
 </head>
 <body>
 
 <nav class="top"><div class="wrap">
-  <a class="logo" href="#inicio"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#14B8A6" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5z"/><path fill="#0B1220" d="M10.6 14.6 8 12l1.1-1.1 1.5 1.5 4.3-4.3L16 9.2z"/></svg>ANTIROUBO PRO</a>
-  <div class="links"><a href="#funcoes">Funcionalidades</a><a href="#sms">Comandos SMS</a><a href="#precos">Preços</a><a href="#download">Download</a><a href="#dono">Área do dono</a><a href="#lojas">Lojas</a></div>
-  <a class="btn main" href="#download" style="min-height:40px;padding:8px 16px">Baixar</a>
+  <a class="logo" href="#inicio"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0F766E" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5z"/><path fill="#fff" d="M10.6 14.6 8 12l1.1-1.1 1.5 1.5 4.3-4.3L16 9.2z"/></svg>ANTIROUBO PRO</a>
+  <div class="links"><a href="#funcoes">Funcionalidades</a><a href="#sms">Comandos SMS</a><a href="#precos">Preços</a><a href="#dono">Área do dono</a><a href="#lojas">Lojas</a></div>
+  <a class="btn main" href="#download">Baixar</a>
 </div></nav>
 
-<style>
-.hero{background:#0B1220;color:#fff;padding:56px 0 64px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
-.hero h1{font-size:clamp(34px,5.4vw,54px);line-height:1.05}
-.hero p.lead{font-size:18px;color:#CFE3E0;max-width:34em}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 18px}
-.hero .facts{display:flex;flex-wrap:wrap;gap:8px 22px;color:#94A3B8;font-size:14px}
-.hero .facts b{color:#fff}
-.phone{justify-self:center;width:min(300px,78vw);aspect-ratio:9/18.5;border-radius:38px;background:linear-gradient(160deg,#134e4a,#0b1220 60%);border:10px solid #1e293b;box-shadow:0 30px 60px #0008,0 0 0 2px #334155;position:relative;padding:44px 14px 14px;display:flex;flex-direction:column;gap:10px}
-.phone:before{content:"";position:absolute;top:12px;left:50%;width:70px;height:18px;border-radius:12px;background:#0B1220;transform:translateX(-50%)}
-.phone .clock{text-align:center;font:600 54px "Space Grotesk",sans-serif;line-height:1}
-.phone .date{text-align:center;color:#CFE3E0;font-size:13px;margin-bottom:8px}
-.note{background:#ffffffee;color:#0B1220;border-radius:16px;padding:10px 12px;font-size:12.5px;line-height:1.35}
-.note .h{display:flex;gap:6px;align-items:center;font-weight:700;font-size:11.5px;color:#475569;margin-bottom:3px}
-.note .dot{width:16px;height:16px;border-radius:5px;background:var(--teal);display:grid;place-items:center}
-.note.red .dot{background:var(--alert)}
-.note a{color:var(--teal)}
-.phone .lockbar{margin-top:auto;align-self:center;width:110px;height:5px;border-radius:3px;background:#fff8}
-.phone .flash{position:absolute;inset:auto 14px 70px;background:#E11D48;color:#fff;border-radius:14px;padding:9px 12px;font-size:12px;font-weight:700;text-align:center}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.phone{width:min(270px,72vw)}}
-</style>
 <header class="hero" id="inicio"><div class="wrap">
   <div>
+    <span class="eyebrow" style="background:rgba(20,184,166,.16);color:#5eead4">Protecção antirroubo · Android</span>
     <h1>Se alguém mexer no seu telemóvel, fica a saber quem foi e onde está.</h1>
-    <p class="lead">O ANTIROUBO PRO fotografa quem erra o desbloqueio, envia a localização GPS por SMS para o seu número de emergência, avisa quando trocam o cartão SIM e deixa-o controlar o telemóvel à distância, mesmo sem Internet.</p>
+    <p class="lead">O ANTIROUBO PRO fotografa quem erra o desbloqueio, envia a localização GPS por SMS para o seu número de emergência, avisa quando trocam o cartão SIM e deixa-o controlar o telemóvel à distância — mesmo sem Internet.</p>
     <div class="cta">
-      <a class="btn main" href="#download">Baixar para Android</a>
-      <a class="btn ghost" href="https://wa.me/244930982946?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20o%20ANTIROUBO%20PRO">Falar no WhatsApp</a>
-      <a class="btn ghost" href="#dono">Telemóvel roubado? Área do dono</a>
+      <a class="btn main lg" href="#download">Baixar para Android</a>
+      <a class="btn ghost lg" style="background:transparent;color:#fff;border-color:#2b4a46" href="https://wa.me/244930982946?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20o%20ANTIROUBO%20PRO">Falar no WhatsApp</a>
     </div>
     <div class="facts"><span><b>14 dias</b> de teste grátis</span><span><b>Android 8</b> ou mais recente</span><span>Feito em <b>Luanda, Angola</b></span></div>
   </div>
@@ -63,30 +192,24 @@
     <div class="flash">Este telemóvel está protegido</div>
     <div class="lockbar"></div>
   </div>
-  <p style="grid-column:1/-1;margin:0;color:#64748B;font-size:13px;text-align:right">Ilustração com dados de exemplo.</p>
 </div></header>
 
-<style>
-#funcoes .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
-.f{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-.f svg{width:34px;height:34px;color:var(--teal);margin-bottom:10px}
-.f p{color:var(--muted);margin:0;font-size:15px}
-@media(max-width:900px){#funcoes .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){#funcoes .grid{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="funcoes"><div class="wrap">
+<div class="trust"><div class="wrap">
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Fotografia visível, sem espionagem</div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Localização GPS no alerta</div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Alertas por SMS e email</div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Dados cifrados no seu telemóvel</div>
+</div></div>
+
+<section id="funcoes" class="soft"><div class="wrap">
+  <span class="eyebrow">Funcionalidades</span>
   <h2>O que a app faz</h2>
   <p class="muted" style="max-width:46em">Tudo funciona dentro das regras do Android: a app é visível, mostra uma notificação permanente e um aviso no ecrã quando fotografa. Não promete o impossível (ver <a href="#limites">limites</a>).</p>
-  <div class="grid" id="fgrid"></div>
+  <div class="fgrid" id="fgrid"></div>
 </div></section>
 
-<style>
-.band{background:var(--teal);color:#fff}.band .muted{color:#DCF3EF}.band a:not(.btn){color:#fff;text-decoration:underline}.band .btn.main{background:#fff;color:var(--teal)}.band .btn.main:hover{background:#eafaf7}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:18px;margin-top:24px;counter-reset:s}
-.steps div{border-top:3px solid #fff6;padding-top:14px}
-.steps b{display:block;font:700 40px "Space Grotesk",sans-serif;line-height:1;color:#99f6e4;margin-bottom:8px}
-.steps p{color:#E6F7F5;margin:0}
-</style>
 <section class="band" id="como"><div class="wrap">
+  <span class="eyebrow">Passo a passo</span>
   <h2>Como funciona</h2>
   <div class="steps">
     <div><b>1</b><h3>Instale e configure</h3><p>Indique o seu nome, até 2 números de emergência e um PIN. A app pede as permissões necessárias e mostra os passos da sua marca de telemóvel.</p></div>
@@ -96,24 +219,19 @@
   </div>
 </div></section>
 
-<style>
-#sms .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
-.cmds{display:grid;gap:8px}
-.cmd{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.cmd code{font-weight:700;color:var(--teal)}
-.cmd span{color:var(--muted);font-size:15px}
-@media(max-width:820px){#sms .cols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.cmd{grid-template-columns:minmax(0,1fr);gap:2px}}
-</style>
-<section class="band" id="dono"><div class="wrap">
-  <h2>Perdeu ou roubaram o telemóvel? Área do dono</h2>
-  <p class="muted" style="max-width:46em">Entre aqui a partir de qualquer computador ou telemóvel, mesmo sem ter o aparelho consigo. Com o código do telemóvel e um código enviado ao seu e-mail, pode ver a última localização, falar com quem tem o telemóvel e <b>exportar o dossiê para a polícia</b> (enviado para o seu e-mail).</p>
-  <p style="margin-top:18px"><a class="btn main" href="area-dono.html">Abrir a Área do dono</a></p>
-  <p class="muted" style="margin-top:10px;font-size:14px">Precisa de ter ligado os alertas por e-mail na app. Em último caso, fale connosco: <a href="https://wa.me/244930982946">WhatsApp +244 930 982 946</a>.</p>
+<section id="dono"><div class="wrap">
+  <div class="ownerbox">
+    <span class="eyebrow" style="background:rgba(255,255,255,.18);color:#fff">Telemóvel perdido ou roubado</span>
+    <h2>Área do dono</h2>
+    <p>Entre a partir de qualquer computador ou telemóvel, mesmo sem ter o aparelho consigo. Com o código do telemóvel e um código enviado ao seu e-mail, vê a última localização, fala com quem tem o telemóvel e <b>exporta o dossiê para a polícia</b> (enviado para o seu e-mail).</p>
+    <p style="margin-top:18px"><a class="btn main lg" href="area-dono.html">Abrir a Área do dono</a></p>
+    <p class="muted" style="margin-top:12px;font-size:14px;color:#cdeee9">Precisa de ter ligado os alertas por e-mail na app. Em último caso: <a href="https://wa.me/244930982946">WhatsApp +244 930 982 946</a>.</p>
+  </div>
 </div></section>
 
-<section id="sms"><div class="wrap cols">
+<section id="sms" class="soft"><div class="wrap cols">
   <div>
+    <span class="eyebrow">Controlo à distância</span>
     <h2>Controle o telemóvel por SMS, de qualquer outro telemóvel</h2>
     <p class="muted">Envie uma mensagem com o seu código remoto para o número do telemóvel protegido. Funciona sem Internet. Códigos errados não recebem resposta e 3 erros bloqueiam os comandos durante 1 hora.</p>
     <p class="muted">Pode limitar os comandos a até 3 números de confiança. As respostas são SMS normais, pagos pelo saldo do cartão que estiver no telemóvel.</p>
@@ -121,56 +239,32 @@
   <div class="cmds" id="cmds"></div>
 </div></section>
 
-<style>
-#precos{background:var(--band)}
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px;margin:28px 0}
-.plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column}
-.plan.best{border:2px solid var(--teal)}
-.plan .p{font:700 40px "Space Grotesk",sans-serif;line-height:1;margin:6px 0}
-.plan .p small{font-size:17px;color:var(--muted);font-weight:600}
-.plan ul{padding-left:18px;color:var(--muted);margin:10px 0 18px;font-size:15px}
-.plan .btn{margin-top:auto;justify-content:center}
-.tag{align-self:flex-start;background:var(--teal);color:#fff;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700}
-table.svc{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
-table.svc th,table.svc td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-table.svc th{font-size:14px;color:var(--muted)}
-@media(max-width:600px){table.svc.stack tr{padding:12px 14px;border-bottom:1px solid var(--line)}table.svc.stack td{padding:2px 0;border:0}table.svc.stack td::before{display:none}table.svc.stack td:last-child{color:var(--teal);font-weight:700}}
-</style>
 <section id="precos"><div class="wrap">
-  <h2>Preços</h2>
+  <span class="eyebrow">Preços</span>
+  <h2>Planos e serviços</h2>
   <p class="muted">Uma licença vale para um telemóvel. Pagamento e activação por WhatsApp; o código de activação funciona mesmo sem Internet.</p>
   <div class="plans">
     <div class="plan"><h3>Teste grátis</h3><div class="p">0 <small>Kz</small></div><ul><li>Todas as funções</li><li>14 dias a partir da instalação</li><li>Sem cartão nem registo</li></ul><a class="btn ghost" href="#download">Baixar</a></div>
     <div class="plan best"><span class="tag">Mais escolhida</span><h3>Licença Anual</h3><div class="p">10.000 <small>Kz / ano</small></div><ul><li>Todas as funções</li><li>Actualizações durante 12 meses</li><li>Suporte por WhatsApp</li></ul><a class="btn main" href="https://wa.me/244930982946?text=Ol%C3%A1%2C%20quero%20a%20Licen%C3%A7a%20Anual%20do%20ANTIROUBO%20PRO">Pedir no WhatsApp</a></div>
     <div class="plan"><h3>Licença Vitalícia</h3><div class="p">25.000 <small>Kz</small></div><ul><li>Todas as funções, sem fim</li><li>Actualizações e suporte durante 12 meses</li><li>Equivale a 2,5 anos da Anual</li></ul><a class="btn ghost" href="https://wa.me/244930982946?text=Ol%C3%A1%2C%20quero%20a%20Licen%C3%A7a%20Vital%C3%ADcia%20do%20ANTIROUBO%20PRO">Pedir no WhatsApp</a></div>
   </div>
-  <div class="scroll"><table class="svc stack">
+  <div class="scroll"><table class="svc">
     <thead><tr><th>Serviço</th><th>O que inclui</th><th>Preço</th></tr></thead>
     <tbody>
-      <tr><td><b>Instalação básica</b></td><td>Instalar, conceder permissões, configurar o número de emergência e fazer o alerta de teste (10 a 15 minutos)</td><td>2.500 Kz · grátis na compra da licença numa loja</td></tr>
-      <tr><td><b>Instalação avançada</b></td><td>Com computador: modo Device Owner (bloqueia a desinstalação e a reposição de fábrica pelas Definições), alertas por email e teste final</td><td>7.500 Kz · 15.000 Kz com a Licença Anual</td></tr>
+      <tr><td><b>Instalação básica</b></td><td>Instalar, conceder permissões, configurar o número de emergência e fazer o alerta de teste (10 a 15 minutos)</td><td>2.000 Kz · grátis na compra numa loja</td></tr>
+      <tr><td><b>Instalação avançada</b></td><td>Com computador: modo Device Owner (bloqueia a desinstalação e a reposição de fábrica pelas Definições), alertas por email e teste final</td><td>5.000 Kz</td></tr>
       <tr><td><b>Transferência</b></td><td>Passar a licença para outro telemóvel</td><td>3.000 Kz</td></tr>
     </tbody>
   </table></div>
 </div></section>
 
-<style>
-#download .cols{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:start}
-.dl{background:#0B1220;color:#fff;border-radius:22px;padding:28px}
-.dl .btn{width:100%;justify-content:center;font-size:17px;margin:14px 0 10px}
-.dl small{color:#94A3B8;display:block}
-ol.inst{padding-left:22px;margin:0}
-ol.inst li{margin-bottom:12px}
-.warn{border-left:4px solid var(--alert);background:var(--card);padding:14px 16px;border-radius:0 12px 12px 0;margin-top:18px;font-size:15px}
-@media(max-width:820px){#download .cols{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="download"><div class="wrap cols">
+<section id="download" class="soft"><div class="wrap cols">
   <div class="dl">
-    <h2 style="font-size:30px">Baixar o ANTIROUBO PRO</h2>
-    <p style="color:#CFE3E0">Ficheiro APK para Android 8 ou mais recente. Inclui 14 dias de teste grátis com todas as funções.</p>
+    <h2 style="font-size:28px;color:#fff">Baixar o ANTIROUBO PRO</h2>
+    <p style="color:#C9DAD7">Ficheiro APK para Android 8 ou mais recente. Inclui 14 dias de teste grátis com todas as funções.</p>
     <a class="btn main" id="apk" href="ANTIROUBO_PRO.apk">Baixar APK</a>
     <small id="apkinfo">Versão 1.3.2 · Tecno, Infinix, itel, Samsung, Xiaomi, OPPO, realme, vivo, Huawei, ZTE e outras</small>
-    <p style="margin:18px 0 0;color:#CFE3E0;font-size:15px">Prefere que instalemos por si? A instalação na loja ou com o criador deixa tudo configurado.</p>
+    <p style="margin:18px 0 0;color:#C9DAD7;font-size:15px">Prefere que instalemos por si? A instalação na loja ou com o criador deixa tudo configurado.</p>
   </div>
   <div>
     <h3>Como instalar no telemóvel</h3>
@@ -184,44 +278,27 @@ ol.inst li{margin-bottom:12px}
   </div>
 </div></section>
 
-<style>
-#lojas{background:#0B1220;color:#fff}
-#lojas .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.nums div{border:1px solid #1f3340;border-radius:16px;padding:16px}
-.nums b{display:block;font:700 30px "Space Grotesk",sans-serif;color:#5eead4;line-height:1.1}
-.nums span{color:#94A3B8;font-size:14px}
-@media(max-width:820px){#lojas .cols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.nums{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="lojas"><div class="wrap cols">
+<section id="lojas"><div class="wrap cols" style="align-items:center">
   <div>
+    <span class="eyebrow">Revendedores</span>
     <h2>Tem uma loja de telemóveis?</h2>
-    <p style="color:#CFE3E0">Venda o ANTIROUBO PRO com cada telemóvel. A loja compra as licenças com 40&nbsp;% de desconto, vende ao preço fixo e fica com o serviço de instalação. Damos formação aos vendedores e o catálogo.</p>
+    <p class="muted">Venda o ANTIROUBO PRO com cada telemóvel. A loja compra as licenças com 40&nbsp;% de desconto, vende ao preço fixo e fica com o serviço de instalação. Damos formação aos vendedores e o catálogo.</p>
     <a class="btn main" href="https://wa.me/244930982946?text=Ol%C3%A1%2C%20tenho%20uma%20loja%20e%20quero%20ser%20revendedor%20do%20ANTIROUBO%20PRO">Quero ser revendedor</a>
   </div>
   <div class="nums">
     <div><b>6.000 Kz</b><span>preço da Licença Anual para a loja</span></div>
     <div><b>4.000 Kz</b><span>ganho por licença vendida</span></div>
-    <div><b>+7.500 Kz</b><span>por instalação avançada</span></div>
+    <div><b>+5.000 Kz</b><span>por instalação avançada</span></div>
   </div>
 </div></section>
 
-<style>
-#limites details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
-#limites summary{cursor:pointer;font-weight:700;min-height:28px}
-#limites details p{margin:10px 0 0;color:var(--muted)}
-</style>
-<section id="limites"><div class="wrap" style="max-width:860px">
+<section id="limites" class="soft"><div class="wrap">
+  <span class="eyebrow">Transparência</span>
   <h2>Perguntas e limites</h2>
   <div id="faq"></div>
 </div></section>
 
-<style>
-#contacto{background:var(--band)}
-#contacto .cols{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
-</style>
-<section id="contacto"><div class="wrap cols">
+<section class="contact" id="contacto"><div class="wrap cols" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center">
   <div>
     <h2>Fale connosco</h2>
     <p class="muted" style="margin:0">Fábio Cambambe, criador do ANTIROUBO PRO · Luanda, Angola<br>WhatsApp +244 930 982 946 · antiroubopro@gmail.com<br>Suporte de segunda a sábado, das 9h às 17h.</p>
@@ -262,7 +339,7 @@ const feats = [
   ['bat','Gasta pouca bateria','Sem GPS contínuo: a localização só é pedida quando há uma ocorrência. Pode avisar quando a bateria chega aos 10&nbsp;%.']
 ];
 document.getElementById('fgrid').innerHTML = feats.map(([i,t,d]) =>
-  `<div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+  `<div class="f"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[i]}</svg></div><h3>${t}</h3><p>${d}</p></div>`).join('');
 
 const cmds = [
   ['AR LOCALIZAR código','Responde com o mapa, a precisão e a bateria'],
@@ -288,8 +365,7 @@ const faq = [
 ];
 document.getElementById('faq').innerHTML = faq.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
-// Download: no GitHub Pages (utilizador.github.io/repositorio) aponta para o APK da última versão em Releases.
-// Noutro alojamento, usa o ficheiro ANTIROUBO_PRO.apk na mesma pasta do site.
+// Download: no GitHub Pages aponta para o APK da última versão em Releases.
 const h = location.hostname, seg = location.pathname.split('/').filter(Boolean);
 if (h.endsWith('.github.io')) {
   const user = h.split('.')[0];
