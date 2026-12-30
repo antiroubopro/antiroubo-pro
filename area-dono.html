@@ -4,35 +4,71 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Área do dono · ANTIROUBO PRO</title>
-<meta name="description" content="Área do dono do ANTIROUBO PRO: acompanhe a localização, fale com quem tem o seu telemóvel e exporte o dossiê para a polícia, sem precisar de ter o aparelho na mão.">
+<meta name="description" content="Área do dono do ANTIROUBO PRO: veja o estado e o percurso do telemóvel, fale com quem o tem, veja as fotos e gere o dossiê para a polícia — sem ter o aparelho na mão.">
 <style>
-  :root { --navy:#0B1220; --surface:#131C2E; --surface2:#1B263B; --teal:#14B8A6; --ink:#E2E8F0; --muted:#94A3B8; --line:#334155; }
+  :root { --navy:#0B1220; --surface:#131C2E; --surface2:#1B263B; --teal:#14B8A6; --ink:#E2E8F0; --muted:#94A3B8; --line:#334155; --danger:#EF4444; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--navy); color:var(--ink); font-family:Arial,Helvetica,sans-serif; }
   main { max-width:460px; margin:0 auto; padding:22px 16px 48px; }
   .brand { display:flex; align-items:center; gap:8px; font-weight:bold; letter-spacing:.02em; margin-bottom:6px; }
   .brand .ico { color:var(--teal); font-size:20px; }
-  h1 { font-size:20px; margin:10px 0 2px; }
+  .top { display:flex; align-items:center; justify-content:space-between; margin:10px 0 2px; }
+  h1 { font-size:20px; margin:0; }
   h1 .ico { color:var(--teal); }
+  h2 { font-size:15px; margin:18px 0 8px; }
   .muted { color:var(--muted); font-size:13px; line-height:1.5; }
   a.back { color:var(--teal); font-size:13px; text-decoration:none; }
+  .linkbtn { background:none; border:none; color:var(--teal); font-size:13px; width:auto; padding:0; margin:0; cursor:pointer; }
   section { background:var(--surface); border-radius:14px; padding:16px; margin-top:14px; }
   label { display:block; font-size:11px; color:var(--muted); letter-spacing:.05em; margin:10px 0 4px; }
-  input, textarea { width:100%; background:var(--navy); color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:11px; font-size:15px; }
+  input, textarea, select { width:100%; background:var(--navy); color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:11px; font-size:15px; }
   textarea { min-height:70px; resize:vertical; }
   .code { letter-spacing:.12em; text-transform:uppercase; font-family:monospace; }
   button { width:100%; border:none; border-radius:999px; padding:13px; font-size:15px; font-weight:bold; margin-top:12px; cursor:pointer; }
   .primary { background:var(--teal); color:#00201C; }
   .ghost { background:transparent; color:var(--teal); border:1px solid var(--teal); }
   .msg { font-size:13px; margin-top:10px; min-height:18px; }
-  .ok { color:#22C55E; } .err { color:#EF4444; } .warn { color:#F59E0B; }
+  .ok { color:#22C55E; } .err { color:var(--danger); } .warn { color:#F59E0B; }
   .hide { display:none; }
-  .loc { background:var(--surface2); border-radius:12px; padding:12px; }
+
+  .badge { font-size:11px; font-weight:bold; padding:4px 10px; border-radius:999px; }
+  .badge.lost { background:#3A1517; color:#FCA5A5; }
+  .badge.safe { background:#0C2A26; color:#5DCAA5; }
+
+  .tiles { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .tile { background:var(--surface2); border-radius:12px; padding:12px; }
+  .tile .k { font-size:11px; color:var(--muted); }
+  .tile .v { font-size:19px; font-weight:bold; margin-top:3px; }
+  .tile .v.warnv { color:#FCA5A5; }
+
+  .loc { background:var(--surface2); border-radius:12px; padding:12px; margin-top:12px; }
+  .map { background:#0C2A26; border-radius:10px; height:120px; margin-top:8px; position:relative; overflow:hidden; }
+  .map svg { position:absolute; inset:0; width:100%; height:100%; }
+  .maptag { position:absolute; left:8px; top:8px; background:#0F766E; color:#fff; font-size:10px; padding:2px 8px; border-radius:999px; }
+
   .thread { background:var(--surface2); border-radius:12px; padding:10px; margin:8px 0; max-height:230px; overflow:auto; }
   .b { padding:8px 10px; border-radius:12px; font-size:13px; margin:4px 0; max-width:82%; }
   .me { background:var(--teal); color:#00201C; margin-left:auto; border-bottom-right-radius:3px; }
   .them { background:var(--surface2); border:1px solid var(--line); border-bottom-left-radius:3px; }
   .row-b { display:flex; }
+
+  .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .thumb { background:#0B1220; border:1px solid var(--line); border-radius:10px; aspect-ratio:3/4; display:flex; align-items:flex-end; justify-content:center; position:relative; overflow:hidden; }
+  .thumb .sil { color:#2E6B5E; font-size:30px; margin-bottom:8px; }
+  .thumb .more { color:var(--muted); font-size:17px; margin:auto; }
+  .thumb .cam { position:absolute; left:4px; top:4px; background:#0F766E; color:#fff; font-size:9px; padding:1px 6px; border-radius:999px; }
+
+  .opt { display:flex; align-items:center; justify-content:space-between; padding:9px 0; border-top:1px solid var(--line); }
+  .opt:first-of-type { border-top:none; }
+  .opt .t { font-size:14px; }
+  .switch { position:relative; width:42px; height:24px; flex:0 0 auto; }
+  .switch input { display:none; }
+  .switch .sl { position:absolute; inset:0; background:#33404F; border-radius:999px; transition:.15s; }
+  .switch .sl:before { content:""; position:absolute; width:18px; height:18px; left:3px; top:3px; background:#fff; border-radius:50%; transition:.15s; }
+  .switch input:checked + .sl { background:var(--teal); }
+  .switch input:checked + .sl:before { transform:translateX(18px); }
+  .selw { width:auto; }
+
   footer { text-align:center; color:var(--muted); font-size:11px; margin-top:20px; }
 </style>
 </head>
@@ -41,10 +77,9 @@
   <div class="brand"><span class="ico">&#128737;</span> ANTIROUBO PRO</div>
   <a class="back" href="./">&lsaquo; Voltar ao site</a>
 
-  <h1><span class="ico">&#128737;</span> Área do dono</h1>
-  <p class="muted">Acompanhe e fale com quem tem o seu telemóvel protegido pelo ANTIROUBO PRO, sem precisar de o ter na mão.</p>
-
   <section id="login">
+    <h1><span class="ico">&#128737;</span> Área do dono</h1>
+    <p class="muted">Acompanhe e fale com quem tem o seu telemóvel protegido pelo ANTIROUBO PRO, sem precisar de o ter na mão.</p>
     <label for="dev">CÓDIGO DO SEU TELEMÓVEL</label>
     <input id="dev" class="code" maxlength="9" placeholder="XXXX-XXXX" autocomplete="off">
     <p class="muted">É o código que aparece na app, em Definições &rsaquo; Licença.</p>
@@ -54,21 +89,57 @@
       <input id="otp" inputmode="numeric" maxlength="6" placeholder="------">
       <button class="primary" id="enter">Entrar</button>
     </div>
+    <button class="linkbtn" id="forgotCode" style="display:block;margin:14px auto 0">Esqueci o código do telemóvel</button>
+    <div id="forgotBox" class="hide">
+      <label for="femail">O SEU E-MAIL (o que registou na app)</label>
+      <input id="femail" type="email" inputmode="email" placeholder="o.seu.email@gmail.com">
+      <button class="primary" id="femailBtn">Enviar-me o código por e-mail</button>
+    </div>
     <div id="loginMsg" class="msg"></div>
   </section>
 
   <section id="panel" class="hide">
+    <div class="top">
+      <div>
+        <h1>Área do dono</h1>
+        <div class="muted" id="devName">&nbsp;</div>
+      </div>
+      <span class="badge safe" id="stateBadge">&nbsp;</span>
+    </div>
+
+    <div class="tiles" style="margin-top:12px">
+      <div class="tile"><div class="k">Bateria</div><div class="v" id="tBat">—</div></div>
+      <div class="tile"><div class="k">Última vez online</div><div class="v" id="tSeen">—</div></div>
+      <div class="tile"><div class="k">Ocorrências</div><div class="v" id="tOcc">—</div></div>
+      <div class="tile"><div class="k">Estado</div><div class="v" id="tState">—</div></div>
+    </div>
+
     <div class="loc" id="locBox"><span class="muted">A carregar&hellip;</span></div>
 
-    <h2 style="font-size:15px;margin:16px 0 4px">Falar com quem tem o telemóvel</h2>
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <h2 style="margin-bottom:0">Fotos do portador</h2>
+      <span class="muted" id="photoCount"></span>
+    </div>
+    <div class="gallery" id="gallery" style="margin-top:8px"><span class="muted">Sem fotos ainda.</span></div>
+
+    <h2>Falar com quem tem o telemóvel</h2>
     <div class="thread" id="thread"><span class="muted">Sem mensagens ainda.</span></div>
     <textarea id="text" placeholder="Escrever mensagem (ex.: há recompensa, por favor ligue-me)&hellip;" maxlength="300"></textarea>
     <button class="primary" id="send">Enviar mensagem</button>
-    <p class="muted">A mensagem chega pela Internet e também por SMS, para apanhar o telemóvel de uma forma ou de outra.</p>
+    <p class="muted">A mensagem chega pela Internet e também por SMS.</p>
 
-    <button class="primary" id="dossie">Exportar dossiê para a polícia</button>
-    <p class="muted">Recebe no seu e-mail um PDF com datas, localizações, troca de SIM e fotos, pronto a entregar. Funciona mesmo sem ter o telemóvel.</p>
+    <h2>Gerar dossiê para a polícia</h2>
+    <div class="opt"><span class="t">Incluir testes de configuração</span>
+      <label class="switch"><input type="checkbox" id="optTests"><span class="sl"></span></label></div>
+    <div class="opt"><span class="t">Incluir fotografias</span>
+      <label class="switch"><input type="checkbox" id="optPhotos" checked><span class="sl"></span></label></div>
+    <div class="opt"><span class="t">Período</span>
+      <select id="optPeriod" class="selw"><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="0">Tudo</option></select></div>
+    <button class="primary" id="dossie">Enviar dossiê para o meu e-mail</button>
+    <p class="muted">Recebe um PDF com datas, localizações, coordenadas, fotos e declaração, pronto a entregar.</p>
+
     <button class="ghost" id="refresh">Actualizar</button>
+    <button class="linkbtn" id="logout" style="display:block;margin:14px auto 0">Terminar sessão</button>
     <div id="panelMsg" class="msg"></div>
   </section>
 
@@ -77,15 +148,32 @@
 
 <script>
   var EXEC = 'https://script.google.com/macros/s/AKfycbw9KpyTyXTHLd44CrHTeaemKK7oD73QC3yJco2e1EWGhyORubS3jPMYPTWuWO7OFoo/exec';
+  var DEMO = /[?&]demo=1/.test(location.search);
   var S = { device: '', token: '' };
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-  function msg(el, t, cls){ el.className = 'msg ' + (cls||''); el.textContent = t||''; }
+  function msg(el, t, cls){ el.className = 'msg ' + (cls||''); el.innerHTML = t||''; }
   function busy(b, on){ b.disabled = on; b.style.opacity = on ? .6 : 1; }
   try { var saved = JSON.parse(localStorage.getItem('ar_dono')||'null'); if (saved && saved.token){ S = saved; } } catch(e){}
 
+  function demoState(){
+    return { ok:true, device:'4466-828P', occurrences:21, battery:10, lastSeen:'28/12 08:38', lostMode:true,
+      lastLocation:{ address:'Viana, Luanda', when:'28/12 08:38', map:'#', lat:-8.9036, lng:13.3741 },
+      route:[[60,96],[150,72],[240,80],[330,56],[430,70],[480,60]],
+      photos:[{cam:'frontal',when:'25/12 13:55'},{cam:'traseira',when:'25/12 13:55'},{cam:'frontal',when:'25/12 14:05'},{cam:'frontal',when:'25/12 14:08'}],
+      photosTotal:9,
+      thread:[{from:'them',text:'boa tarde senh, sim encontrei o telemóvel no táxi, onde podemos nos encontrar',when:'25/12 14:09'},
+              {from:'dono',text:'Boa tarde. Há recompensa. Pode indicar onde está?',when:'25/12 14:12'},
+              {from:'them',text:'Viana, Luanda',when:'28/12 08:38'}] };
+  }
+
   function run(fn, arg, ok, el, btn){
     if (btn) busy(btn, true);
+    if (DEMO){ setTimeout(function(){ if (btn) busy(btn,false);
+      if (fn==='donoEstado') return ok(demoState());
+      if (fn==='donoDossie') return ok({ ok:true, email:'f***@gmail.com' });
+      if (fn==='donoMensagem') return ok({ ok:true });
+      ok({ ok:true, email:'f***@gmail.com', token:'demo', device:'4466-828P' }); }, 250); return; }
     var payload = Object.assign({ action: fn }, arg || {});
     fetch(EXEC, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify(payload), redirect:'follow' })
       .then(function(r){ return r.json(); })
@@ -104,29 +192,80 @@
     run('donoEntrar', { device: S.device, otp: $('otp').value.trim() }, function(r){ S.token = r.token; S.device = r.device;
       try{ localStorage.setItem('ar_dono', JSON.stringify(S)); }catch(e){} openPanel(); }, $('loginMsg'), $('enter'));
   });
+  $('forgotCode').addEventListener('click', function(){ $('forgotBox').classList.toggle('hide'); });
+  $('femailBtn').addEventListener('click', function(){
+    var em = $('femail').value.trim();
+    if (!em || em.indexOf('@')<0){ msg($('loginMsg'),'Escreva um e-mail válido.','warn'); return; }
+    run('donoLembrarCodigo', { email: em }, function(){ $('forgotBox').classList.add('hide');
+      msg($('loginMsg'),'Se esse e-mail tiver telemóveis registados, enviámos o código. Veja também o Spam.','ok'); }, $('loginMsg'), $('femailBtn'));
+  });
 
   function openPanel(){ $('login').classList.add('hide'); $('panel').classList.remove('hide'); load(); }
+
+  function routeSvg(route){
+    if (!route || !route.length) return '<div class="muted" style="padding:12px">Percurso aparece quando houver localizações.</div>';
+    var pts = route.map(function(p){ return p[0]+','+p[1]; }).join(' ');
+    var a = route[0], b = route[route.length-1];
+    return '<span class="maptag">Percurso</span><svg viewBox="0 0 520 120" preserveAspectRatio="none">' +
+      '<polyline points="'+pts+'" fill="none" stroke="#14B8A6" stroke-width="4"/>' +
+      '<circle cx="'+a[0]+'" cy="'+a[1]+'" r="6" fill="#5DCAA5"/>' +
+      '<circle cx="'+b[0]+'" cy="'+b[1]+'" r="6" fill="#FCA5A5"/></svg>';
+  }
+
   function load(){
     run('donoEstado', { device: S.device, token: S.token }, function(r){
-      if (r.lastLocation){ $('locBox').innerHTML = '<div class="muted">Última localização &middot; ' + esc(r.lastLocation.when) + '</div>' +
-        '<div style="margin:3px 0 8px">' + (esc(r.lastLocation.address)||'(sem morada)') + '</div>' +
-        '<a class="ghost" style="display:inline-block;text-decoration:none;padding:7px 12px;border-radius:999px" href="' + esc(r.lastLocation.map) + '" target="_blank" rel="noopener">Ver no mapa</a>'; }
+      $('devName').textContent = 'Telemóvel ' + esc(r.device||S.device);
+      var lost = !!r.lostMode;
+      $('stateBadge').className = 'badge ' + (lost?'lost':'safe');
+      $('stateBadge').textContent = lost ? 'MODO PERDIDO' : 'Protegido';
+      $('tBat').textContent = (r.battery!=null? r.battery+'%':'—');
+      $('tBat').className = 'v' + (r.battery!=null && r.battery<=15 ? ' warnv':'');
+      $('tSeen').textContent = r.lastSeen || (r.lastLocation&&r.lastLocation.when) || '—';
+      $('tOcc').textContent = (r.occurrences!=null? r.occurrences : '—');
+      $('tState').textContent = lost ? 'Perdido' : 'Normal';
+      $('tState').className = 'v' + (lost?' warnv':'');
+
+      if (r.lastLocation){ $('locBox').innerHTML =
+        '<div class="muted">Última localização &middot; ' + esc(r.lastLocation.when) + '</div>' +
+        '<div style="margin:3px 0 2px;font-weight:bold">' + (esc(r.lastLocation.address)||'(sem morada)') + '</div>' +
+        (r.lastLocation.lat!=null ? '<div class="muted">Lat '+esc(r.lastLocation.lat)+' · Long '+esc(r.lastLocation.lng)+'</div>' : '') +
+        '<div class="map">' + routeSvg(r.route) + '</div>' +
+        '<a class="ghost" style="display:inline-block;text-decoration:none;padding:9px 14px;border-radius:999px;margin-top:10px" href="' + esc(r.lastLocation.map) + '" target="_blank" rel="noopener">Abrir no Google Maps</a>'; }
       else { $('locBox').innerHTML = '<span class="muted">Ainda não há localização. Aparece quando o telemóvel enviar um alerta.</span>'; }
+
+      if (r.photos && r.photos.length){
+        var total = r.photosTotal || r.photos.length;
+        $('photoCount').textContent = total + ' foto' + (total>1?'s':'');
+        var html = r.photos.slice(0,4).map(function(p){
+          var inner = p.url ? '<img src="'+esc(p.url)+'" style="width:100%;height:100%;object-fit:cover">' : '<span class="sil">&#128100;</span>';
+          return '<div class="thumb"><span class="cam">'+esc(p.cam||'foto')+'</span>'+inner+'</div>'; }).join('');
+        if (total>4) html += '<div class="thumb"><span class="more">+'+(total-4)+'</span></div>';
+        $('gallery').innerHTML = html;
+      } else { $('photoCount').textContent=''; $('gallery').innerHTML = '<span class="muted">Sem fotos ainda.</span>'; }
+
       if (r.thread && r.thread.length){ $('thread').innerHTML = r.thread.map(function(m){
         return '<div class="row-b"><div class="b ' + (m.from==='dono'?'me':'them') + '">' + esc(m.text) + '<div style="font-size:10px;opacity:.7;margin-top:2px">' + esc(m.when) + '</div></div></div>'; }).join('');
         $('thread').scrollTop = $('thread').scrollHeight; }
       else { $('thread').innerHTML = '<span class="muted">Sem mensagens ainda.</span>'; }
     }, $('panelMsg'));
   }
+
   $('send').addEventListener('click', function(){
     var t = $('text').value.trim(); if (!t){ msg($('panelMsg'),'Escreva a mensagem.','warn'); return; }
     run('donoMensagem', { device: S.device, token: S.token, text: t }, function(){ $('text').value=''; msg($('panelMsg'),'Mensagem enviada. Vai aparecer no telemóvel.','ok'); load(); }, $('panelMsg'), $('send'));
   });
   $('dossie').addEventListener('click', function(){ msg($('panelMsg'),'A preparar o dossiê&hellip;');
-    run('donoDossie', { device: S.device, token: S.token }, function(r){ msg($('panelMsg'),'Dossiê enviado para ' + r.email + '. Veja também o Spam.','ok'); }, $('panelMsg'), $('dossie')); });
+    run('donoDossie', { device: S.device, token: S.token, includeTests: $('optTests').checked, includePhotos: $('optPhotos').checked, period: $('optPeriod').value },
+      function(r){ msg($('panelMsg'),'Dossiê enviado para ' + r.email + '. Veja também o Spam.','ok'); }, $('panelMsg'), $('dossie')); });
   $('refresh').addEventListener('click', function(){ load(); });
+  $('logout').addEventListener('click', function(){ logout(); });
 
-  if (S.token){ openPanel(); }
+  if (/[?&]forgot=1/.test(location.search)) $('forgotBox').classList.remove('hide');
+  if (DEMO){ S = { device:'4466-828P', token:'demo' }; openPanel(); }
+  else if (S.token){ openPanel(); }
 </script>
 </body>
 </html>
+
+<!-- ANTIROUBO PRO - area do dono - build 1798658743 -->
+<!-- xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx -->
